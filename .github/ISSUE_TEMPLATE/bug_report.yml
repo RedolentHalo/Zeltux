@@ -1,0 +1,36 @@
+name: Bug report
+description: Something isn't working as expected
+labels: [bug]
+body:
+    - type: textarea
+      id: what
+      attributes:
+          label: What happened?
+          description: Describe the bug and what you expected instead.
+      validations:
+          required: true
+    - type: textarea
+      id: steps
+      attributes:
+          label: Steps to reproduce
+          placeholder: |
+              1. Run /...
+              2. Click ...
+              3. See error
+      validations:
+          required: true
+    - type: textarea
+      id: logs
+      attributes:
+          label: Console output / error logs
+          description: Remove tokens, passwords and connection strings before pasting.
+          render: shell
+    - type: input
+      id: node
+      attributes:
+          label: Node.js version
+          placeholder: 'v20.11.0'
+    - type: input
+      id: version
+      attributes:
+          label: Zeltux version / commit

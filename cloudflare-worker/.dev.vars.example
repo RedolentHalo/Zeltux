@@ -1,0 +1,2 @@
+# Copy to .dev.vars for `npm run dev` (local testing only; .dev.vars is git-ignored).
+TRANSCRIPT_TOKEN=local-dev-token

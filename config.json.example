@@ -1,0 +1,23 @@
+{
+    "token": "",
+    "clientId": "",
+    "weatherApi": "",
+    "MongoDBURI": "",
+    "logsChannelId": "",
+    "statuses": [
+        {
+            "type": "Playing",
+            "state": "/help · {serverCount} servers"
+        }
+    ],
+    "lavalink": {
+        "host": "",
+        "port": 2333,
+        "name": "",
+        "password": ""
+    },
+    "transcriptWorker": {
+        "url": "",
+        "token": ""
+    }
+}

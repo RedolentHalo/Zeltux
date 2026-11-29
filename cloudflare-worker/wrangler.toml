@@ -1,0 +1,25 @@
+# Cloudflare Worker configuration for the Zeltux ticket-transcript uploader.
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "zeltux-transcript-worker"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+
+[observability]
+enabled = true
+
+# Workers KV namespace that stores the transcripts. Create it first:
+#   npx wrangler kv namespace create TRANSCRIPTS
+# then paste the printed id below.
+[[kv_namespaces]]
+binding = "TRANSCRIPTS"
+id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+
+# The upload token is NOT stored in this file. Set it as a secret:
+#   npx wrangler secret put TRANSCRIPT_TOKEN
+
+# Optional: serve transcripts from your own domain instead of *.workers.dev.
+# The domain must be on your Cloudflare account.
+# [[routes]]
+# pattern = "transcripts.example.com"
+# custom_domain = true

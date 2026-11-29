@@ -1,0 +1,41 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                node-version: [18, 20, 22]
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: npm
+            - run: npm ci
+            - name: Syntax check all JavaScript files
+              run: |
+                  find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
+            - name: Ensure no secrets files are tracked
+              run: |
+                  if git ls-files | grep -E '(^|/)(config\.json|confige\.json|\.env|\.dev\.vars)$'; then
+                    echo "Secret/config file is tracked!" && exit 1
+                  fi
+
+    worker:
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: cloudflare-worker
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+            - name: Run worker tests
+              run: npm test

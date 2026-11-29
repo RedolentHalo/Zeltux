@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Secrets and local configuration - NEVER commit these
+config.json
+confige.json
+config.*.json
+.env
+.env.*
+*.pem
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Misc
+prettier.config.js
+*.zip
+*.rar
+*.7z

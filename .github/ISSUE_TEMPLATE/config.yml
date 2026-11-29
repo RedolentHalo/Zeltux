@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Support server
+      url: https://discord.gg/M7zYS7vwJW
+      about: Ask questions and get help from the community.
+    - name: Report a security vulnerability
+      url: https://github.com/RedolentHalo/Zeltux/security/advisories/new
+      about: Please report security issues privately.
